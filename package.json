@@ -1,0 +1,26 @@
+{
+  "name": "wktag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that tags WaniKani lesson picker items with JLPT level, frequency rank and textbook lists.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "fetch:sources": "node pipeline/fetch-sources.ts",
+    "build:data": "node pipeline/build.ts",
+    "build:ext": "node scripts/build-extension.mjs",
+    "build": "npm run build:data && npm run build:ext",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.0"
+  }
+}

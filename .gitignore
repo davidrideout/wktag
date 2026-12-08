@@ -1,0 +1,7 @@
+node_modules/
+
+# Downloaded word lists: re-created by `npm run fetch:sources`.
+data/sources/
+
+# Bundled extension scripts: re-created by `npm run build:ext`.
+extension/dist/

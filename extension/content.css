@@ -1,0 +1,60 @@
+/* wktag: every class here is wktag's own. The one exception is the fade fix
+   below, which has to match WaniKani's aria-selected attribute. */
+
+/* The box that holds the word. Badges sit over its top-right corner. */
+.wktag-host {
+  position: relative;
+}
+
+.wktag-badges {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1px;
+  padding: 1px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  line-height: 1;
+}
+
+.wktag-badge {
+  font: 700 9px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  padding: 1px 2px;
+  border-radius: 2px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-shadow: none;
+  text-transform: none;
+}
+
+/* WaniKani fades an unselected tile with opacity on the whole tile, and that
+   would fade the badges too: no child can undo a parent's opacity. On tiles
+   with badges, keep the tile itself opaque and fade the word instead, with
+   WaniKani's own values (0.5, and 0.6 on hover). */
+[data-wktag].wktag-tagged[aria-selected] {
+  opacity: 1;
+}
+
+.wktag-tagged[aria-selected="false"] .wktag-host > :not(.wktag-badges) {
+  opacity: 0.5;
+}
+
+.wktag-tagged[aria-selected="false"]:hover .wktag-host > :not(.wktag-badges) {
+  opacity: 0.6;
+}
+
+/* Vocabulary on none of the enabled lists. Dimmed, never hidden. */
+.wktag-dim {
+  opacity: 0.35;
+  transition: opacity 0.1s;
+}
+
+.wktag-dim:hover,
+.wktag-dim:focus-visible {
+  opacity: 0.85;
+}

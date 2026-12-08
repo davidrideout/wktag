@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Stand-in for the WaniKani lesson picker (/subject-lessons/picker), copied by hand
+  from the live page on 2026-12-07: element names, classes and attributes are real,
+  the words and subject IDs are not. test/badges.test.ts uses the IDs only to pick
+  tiles; the extension itself matches a tile by the characters it shows.
+
+  On the live page an unselected tile is faded by WaniKani's
+  `.lesson-picker__subject[aria-selected="false"] { opacity: .5 }`.
+-->
+<html lang="en">
+  <body>
+    <div class="lesson-picker__section-content">
+      <div class="lesson-picker__subjects">
+        <div class="lesson-picker__subject" data-selection-target="item" data-subject-id="101" aria-selected="false">
+          <span class="subject-character subject-character--radical subject-character--small subject-character--unlocked">
+            <div class="subject-character__content">
+              <span class="subject-character__characters">
+                <span class="subject-character__characters-text" lang="ja">亅</span>
+              </span>
+            </div>
+          </span>
+        </div>
+        <div class="lesson-picker__subject" data-selection-target="item" data-subject-id="201" aria-selected="false">
+          <span class="subject-character subject-character--kanji subject-character--small subject-character--unlocked">
+            <div class="subject-character__content">
+              <span class="subject-character__characters">
+                <span class="subject-character__characters-text" lang="ja">味</span>
+              </span>
+            </div>
+          </span>
+        </div>
+        <div class="lesson-picker__subject" data-selection-target="item" data-subject-id="301" aria-selected="true">
+          <span class="subject-character subject-character--vocabulary subject-character--small subject-character--unlocked">
+            <div class="subject-character__content">
+              <span class="subject-character__characters">
+                <span class="subject-character__characters-text" lang="ja">美味しい</span>
+              </span>
+            </div>
+          </span>
+        </div>
+        <div class="lesson-picker__subject" data-selection-target="item" data-subject-id="302" aria-selected="false">
+          <span class="subject-character subject-character--vocabulary subject-character--small subject-character--unlocked">
+            <div class="subject-character__content">
+              <span class="subject-character__characters">
+                <span class="subject-character__characters-text" lang="ja">人気</span>
+              </span>
+            </div>
+          </span>
+        </div>
+        <div class="lesson-picker__subject" data-selection-target="item" data-subject-id="303" aria-selected="false">
+          <span class="subject-character subject-character--vocabulary subject-character--small subject-character--unlocked">
+            <div class="subject-character__content">
+              <span class="subject-character__characters">
+                <span class="subject-character__characters-text" lang="ja">刷る</span>
+              </span>
+            </div>
+          </span>
+        </div>
+        <div class="lesson-picker__subject" data-selection-target="item" data-subject-id="305" aria-selected="false">
+          <span class="subject-character subject-character--vocabulary subject-character--small subject-character--unlocked">
+            <div class="subject-character__content">
+              <span class="subject-character__characters">
+                <span class="subject-character__characters-text" lang="ja">一斉</span>
+              </span>
+            </div>
+          </span>
+        </div>
+        <!-- A tile with no inner structure and no type hint, to exercise the fallbacks. -->
+        <div class="lesson-picker__subject" data-subject-id="304" aria-selected="false">テレビ</div>
+      </div>
+    </div>
+  </body>
+</html>
